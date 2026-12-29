@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What are the three types of APIs listed in the Java internship report?",
+    "expected_answer": "REST (Representational State Transfer), SOAP (Simple Object Access Protocol), and GraphQL.",
+    "expected_source": "a.pdf",
+    "expected_page": 2
+  },
+  {
+    "question": "What is the role of the @Service annotation in Spring Boot?",
+    "expected_answer": "It marks the class as a service provider and handles business logic before interacting with the database.",
+    "expected_source": "a.pdf",
+    "expected_page": 7
+  },
+  {
+    "question": "How can multiple inheritance be achieved in Java if classes cannot inherit from more than one class?",
+    "expected_answer": "Multiple inheritance is not directly supported through classes in Java, but it can be achieved using interfaces.",
+    "expected_source": "a.pdf",
+    "expected_page": 26
+  },
+  {
+    "question": "Which technologies were used for database integration and API security in the Java internship?",
+    "expected_answer": "JPA (Java Persistence API) and Hibernate were used for database integration, and JWT (JSON Web Tokens) was used for API security.",
+    "expected_source": "a.pdf",
+    "expected_page": 40
+  },
+  {
+    "question": "When is a functional dependency X -> Y called a trivial functional dependency?",
+    "expected_answer": "A functional dependency X -> Y is trivial only if X is a superset of Y (Y is a subset of X).",
+    "expected_source": "b.pdf",
+    "expected_page": 7
+  },
+  {
+    "question": "What is a self-referential relationship set in DBMS?",
+    "expected_answer": "A recursive entity set where entities of an entity set E are related to some other entity of the same entity set E.",
+    "expected_source": "b.pdf",
+    "expected_page": 16
+  },
+  {
+    "question": "What is the SQL EXISTS clause used for?",
+    "expected_answer": "It is used to test whether the result of an inner query is empty or not empty.",
+    "expected_source": "b.pdf",
+    "expected_page": 26
+  },
+  {
+    "question": "Which components or roles are responsible for Atomicity, Durability, Isolation, and Consistency in ACID?",
+    "expected_answer": "The recovery management component handles Atomicity and Durability, the concurrency control component handles Isolation, and the user (DBA or DB developer) is responsible for Consistency.",
+    "expected_source": "b.pdf",
+    "expected_page": 36
+  },
+  {
+    "question": "Who won the 2022 FIFA World Cup?",
+    "expected_answer": "Not found in the uploaded documents.",
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "question": "What is the default port number for PostgreSQL?",
+    "expected_answer": "Not found in the uploaded documents.",
+    "expected_source": null,
+    "expected_page": null
+  }
+]

@@ -1,7 +1,9 @@
 import os
+import time
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+
 
 # Allow running either directly (`python src/rag.py`) or imported (`from src.rag import ...`)
 try:
@@ -33,25 +35,26 @@ def format_context(matches):
     return "\n\n---\n\n".join(blocks)
 
 
-def generate_answer(prompt):
-    """Send the prompt to Gemini, falling back to another model if one is unavailable."""
+def generate_answer(prompt, system_instruction=SYSTEM_PROMPT):
+    """Send prompt to Gemini, falling back across models and retrying on temporary 503 spikes."""
     last_error = None
-    for model_name in MODELS:
-        try:
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=SYSTEM_PROMPT,
-                ),
-            )
-            return response.text
-        except Exception as e:
-            last_error = e
-            continue  # try the next model if this one fails (e.g., 503 busy)
+    for attempt in range(3):  # retry up to 3 rounds if Google's servers are temporarily busy
+        for model_name in MODELS:
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_instruction,
+                    ),
+                )
+                return response.text
+            except Exception as e:
+                last_error = e
+                continue
+        time.sleep(5)  # wait 5 seconds before trying the model list again
 
     raise RuntimeError(f"All Gemini models failed. Last error: {last_error}")
-
 
 def answer_question(question, k=4):
     """Full RAG pipeline: retrieve top chunks -> ask Gemini -> return answer + sources."""

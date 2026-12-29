@@ -13,7 +13,14 @@ except ImportError:
 
 # Load GEMINI_API_KEY from .env into environment variables
 load_dotenv()
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+api_key = os.getenv("GEMINI_API_KEY")
+if not api_key:
+    try:
+        import streamlit as st
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        pass
+client = genai.Client(api_key=api_key)
 
 # Try fast/free-tier models in order; if one hits a temporary 503 spike, fall back to the next
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"]

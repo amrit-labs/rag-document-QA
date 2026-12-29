@@ -50,6 +50,22 @@ def search(question, k=3):
         })
     return matches
 
+def get_stats():
+    """Return total chunks and unique PDF filenames currently stored in ChromaDB."""
+    count = collection.count()
+    if count == 0:
+        return 0, []
+    metas = collection.get(include=["metadatas"])["metadatas"]
+    sources = sorted({m["source"] for m in metas})  # set removes duplicates
+    return count, sources
+
+
+def clear_database():
+    """Delete all stored chunks so the user can start fresh with new PDFs."""
+    global collection
+    client.delete_collection(name="docs")
+    collection = client.get_or_create_collection(name="docs")
+
 
 if __name__ == "__main__":
     # Quick test with 3 sample sentences (no PDFs needed yet)

@@ -2,7 +2,7 @@
 
 A Retrieval-Augmented Generation (RAG) web app built **from scratch** (without LangChain abstractions) in Python, ChromaDB, Sentence-Transformers, Gemini, and Streamlit. Upload multiple PDFs, ask questions in natural language, and inspect exact `[filename, page]` citations with source text.
 
-> 🚀 **Live Demo:** *[ add link here ]*
+>> 🚀 **Live Demo:** https://amrit-doc-chat.streamlit.app/
 
 ---
 
